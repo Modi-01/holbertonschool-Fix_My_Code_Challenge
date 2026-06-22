@@ -9,41 +9,34 @@
  */
 int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 {
-	dlistint_t *original_head;
+	dlistint_t *current;
 	unsigned int i;
 
 	if (head == NULL || *head == NULL)
 		return (-1);
 
-	original_head = *head;
+	current = *head;
 
 	for (i = 0; i < index; i++)
 	{
-		if (*head == NULL)
-		{
-			*head = original_head;
+		if (current == NULL)
 			return (-1);
-		}
 
-		*head = (*head)->next;
+		current = current->next;
 	}
 
-	if (*head == NULL)
-	{
-		*head = original_head;
+	if (current == NULL)
 		return (-1);
-	}
 
-	if ((*head)->prev != NULL)
-		(*head)->prev->next = (*head)->next;
+	if (current->prev != NULL)
+		current->prev->next = current->next;
 	else
-		original_head = (*head)->next;
+		*head = current->next;
 
-	if ((*head)->next != NULL)
-		(*head)->next->prev = (*head)->prev;
+	if (current->next != NULL)
+		current->next->prev = current->prev;
 
-	free(*head);
-	*head = original_head;
+	free(current);
 
 	return (1);
 }
