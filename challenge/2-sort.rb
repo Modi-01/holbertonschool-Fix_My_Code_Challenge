@@ -1,10 +1,13 @@
 #!/usr/bin/env ruby
 
-args = ARGV.map { |s| Integer(s) rescue s }  # or stricter conversion if needed
-# If all are integers, sort numeric:
-if args.all? { |a| a.is_a?(Integer) }
-  args.sort!
-else
-  args.sort!
+numbers = ARGV.map do |arg|
+  begin
+    Integer(arg)
+  rescue ArgumentError
+    nil
+  end
+end.compact
+
+numbers.sort.each do |number|
+  puts number
 end
-args.each { |a| puts a }
